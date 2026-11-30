@@ -1,5 +1,6 @@
 import Task from '#models/task'
 import TaskTransformer from '#transformers/task_transformer'
+import { createTaskValidator } from '#validators/task'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class TasksController {
@@ -12,12 +13,24 @@ export default class TasksController {
   /**
    * Display form to create a new record
    */
-  async create({}: HttpContext) {}
+  async create({ inertia }: HttpContext) {
+    return inertia.render('tasks/create', {})
+  }
 
   /**
    * Handle form submission for the create action
    */
-  async store({ request }: HttpContext) {}
+  async store({ request, response, auth, session }: HttpContext) {
+    const payload = await request.validateUsing(createTaskValidator)
+
+    const user = auth.getUserOrFail()
+
+    await Task.create({ content: payload.content, userId: user.id })
+
+    session.flash('success', 'Task created successfully!')
+
+    response.redirect().toRoute('tasks.index')
+  }
 
   /**
    * Show individual record
