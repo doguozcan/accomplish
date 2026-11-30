@@ -1,10 +1,13 @@
+import Task from '#models/task'
+import TaskTransformer from '#transformers/task_transformer'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class TasksController {
-  /**
-   * Display a list of resource
-   */
-  async index({}: HttpContext) {}
+  async index({ inertia }: HttpContext) {
+    const tasks = await Task.query().orderBy('createdAt', 'desc')
+
+    return inertia.render('tasks/index', { tasks: TaskTransformer.transform(tasks) })
+  }
 
   /**
    * Display form to create a new record
