@@ -3,6 +3,9 @@ import hash from '@adonisjs/core/services/hash'
 import { compose } from '@adonisjs/core/helpers'
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
 import { DbRememberMeTokensProvider } from '@adonisjs/auth/session'
+import { hasMany } from '@adonisjs/lucid/orm'
+import Task from '#models/task'
+import type { HasMany } from '@adonisjs/lucid/types/relations'
 
 export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   static rememberMeTokens = DbRememberMeTokensProvider.forModel(User)
@@ -15,4 +18,7 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
 
     return `${first.slice(0, 2)}`.toUpperCase()
   }
+
+  @hasMany(() => Task)
+  declare tasks: HasMany<typeof Task>
 }
