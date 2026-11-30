@@ -6,7 +6,7 @@ export default class extends BaseSchema {
   async up() {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id')
-      table.text('content').notNullable()
+      table.string('content').notNullable()
       table.boolean('completed').defaultTo(false)
       table.integer('user_id').unsigned().notNullable().references('users.id').onDelete('CASCADE')
       table.timestamp('created_at')

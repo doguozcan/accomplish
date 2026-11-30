@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3'
 import { Link } from '@adonisjs/inertia/vue'
-import { ListTodo, Trash2 } from '@lucide/vue'
+import { ListTodo, Pencil, Trash2 } from '@lucide/vue'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app.vue'
 import { Checkbox } from '~/components/ui/checkbox'
@@ -41,8 +41,12 @@ defineProps<{
         </ItemContent>
         <ItemActions>
           <Button as-child variant="ghost" size="icon-sm">
+            <Link route="tasks.edit" :params="{ id: task.id }" class="text-muted-foreground">
+              <Pencil />
+            </Link>
+          </Button>
+          <Button as-child variant="ghost" size="icon-sm">
             <Link
-              as="button"
               route="tasks.destroy"
               :params="{ id: task.id }"
               preserve-scroll

@@ -1,6 +1,6 @@
 import Task from '#models/task'
 import TaskTransformer from '#transformers/task_transformer'
-import { createTaskValidator } from '#validators/task'
+import { createTaskValidator, updateTaskValidator } from '#validators/task'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class TasksController {
@@ -40,12 +40,26 @@ export default class TasksController {
   /**
    * Edit individual record
    */
-  async edit({ params }: HttpContext) {}
+  async edit({ params, inertia }: HttpContext) {
+    const task = await Task.findOrFail(params.id)
+
+    return inertia.render('tasks/edit', { task: TaskTransformer.transform(task) })
+  }
 
   /**
    * Handle form submission for the edit action
    */
-  async update({ params, request }: HttpContext) {}
+  async update({ params, request, response, session }: HttpContext) {
+    const task = await Task.findOrFail(params.id)
+
+    const payload = await request.validateUsing(updateTaskValidator)
+
+    await task.merge({ content: payload.content }).save()
+
+    session.flash('success', 'Task updated successfully!')
+
+    response.redirect().toRoute('tasks.index')
+  }
 
   /**
    * Delete record
