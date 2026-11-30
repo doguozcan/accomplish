@@ -1,11 +1,20 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3'
-import { ListTodo } from '@lucide/vue'
+import { Link } from '@adonisjs/inertia/vue'
+import { ListTodo, Trash2 } from '@lucide/vue'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app.vue'
 import { Checkbox } from '~/components/ui/checkbox'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty'
-import { Item, ItemContent, ItemGroup, ItemMedia, ItemTitle } from '~/components/ui/item'
+import { Button } from '~/components/ui/button'
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from '~/components/ui/item'
 
 defineOptions({
   layout: AppLayout,
@@ -30,6 +39,19 @@ defineProps<{
             {{ task.content }}
           </ItemTitle>
         </ItemContent>
+        <ItemActions>
+          <Button as-child variant="ghost" size="icon-sm">
+            <Link
+              as="button"
+              route="tasks.destroy"
+              :params="{ id: task.id }"
+              preserve-scroll
+              class="text-muted-foreground hover:text-destructive"
+            >
+              <Trash2 />
+            </Link>
+          </Button>
+        </ItemActions>
       </Item>
     </ItemGroup>
 

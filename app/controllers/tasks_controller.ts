@@ -50,5 +50,13 @@ export default class TasksController {
   /**
    * Delete record
    */
-  async destroy({ params }: HttpContext) {}
+  async destroy({ params, response, session }: HttpContext) {
+    const task = await Task.findOrFail(params.id)
+
+    await task.delete()
+
+    session.flash('success', 'Task deleted successfully!')
+
+    response.redirect().toRoute('tasks.index')
+  }
 }
