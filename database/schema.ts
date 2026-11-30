@@ -25,8 +25,10 @@ export class RememberMeTokenSchema extends BaseModel {
 }
 
 export class TaskSchema extends BaseModel {
-  static $columns = ['content', 'createdAt', 'id', 'updatedAt', 'userId'] as const
+  static $columns = ['completed', 'content', 'createdAt', 'id', 'updatedAt', 'userId'] as const
   $columns = TaskSchema.$columns
+  @column()
+  declare completed: boolean | null
   @column()
   declare content: string
   @column.dateTime({ autoCreate: true })

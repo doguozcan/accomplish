@@ -5,7 +5,7 @@ export const TaskFactory = factory
   .define(Task, async ({ faker }) => {
     return {
       content: faker.lorem.paragraph(),
-      boolean: faker.datatype.boolean(),
+      completed: faker.datatype.boolean(),
     }
   })
   .build()
