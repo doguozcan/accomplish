@@ -14,6 +14,48 @@ const routes = {
     tokens: [[0,"/"]],
     types: placeholder as Registry['home']['types'],
   },
+  'tasks.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/tasks',
+    tokens: [[0,"tasks"]],
+    types: placeholder as Registry['tasks.index']['types'],
+  },
+  'tasks.create': {
+    methods: ["GET","HEAD"],
+    pattern: '/tasks/create',
+    tokens: [[0,"tasks"],[0,"create"]],
+    types: placeholder as Registry['tasks.create']['types'],
+  },
+  'tasks.store': {
+    methods: ["POST"],
+    pattern: '/tasks',
+    tokens: [[0,"tasks"]],
+    types: placeholder as Registry['tasks.store']['types'],
+  },
+  'tasks.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/tasks/:id',
+    tokens: [[0,"tasks"],[1,"id"]],
+    types: placeholder as Registry['tasks.show']['types'],
+  },
+  'tasks.edit': {
+    methods: ["GET","HEAD"],
+    pattern: '/tasks/:id/edit',
+    tokens: [[0,"tasks"],[1,"id"],[0,"edit"]],
+    types: placeholder as Registry['tasks.edit']['types'],
+  },
+  'tasks.update': {
+    methods: ["PUT","PATCH"],
+    pattern: '/tasks/:id',
+    tokens: [[0,"tasks"],[1,"id"]],
+    types: placeholder as Registry['tasks.update']['types'],
+  },
+  'tasks.destroy': {
+    methods: ["DELETE"],
+    pattern: '/tasks/:id',
+    tokens: [[0,"tasks"],[1,"id"]],
+    types: placeholder as Registry['tasks.destroy']['types'],
+  },
   'registration.create': {
     methods: ["GET","HEAD"],
     pattern: '/sign-up',
