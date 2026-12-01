@@ -10,16 +10,10 @@ export default class TasksController {
     return inertia.render('tasks/index', { tasks: TaskTransformer.transform(tasks) })
   }
 
-  /**
-   * Display form to create a new record
-   */
   async create({ inertia }: HttpContext) {
     return inertia.render('tasks/create', {})
   }
 
-  /**
-   * Handle form submission for the create action
-   */
   async store({ request, response, auth, session }: HttpContext) {
     const payload = await request.validateUsing(createTaskValidator)
 
@@ -32,23 +26,20 @@ export default class TasksController {
     response.redirect().toRoute('tasks.index')
   }
 
-  /**
-   * Show individual record
-   */
-  async show({ params }: HttpContext) {}
+  async show({ params, inertia }: HttpContext) {
+    const task = await Task.findOrFail(params.id)
 
-  /**
-   * Edit individual record
-   */
+    return inertia.render('tasks/show', {
+      task: TaskTransformer.transform(task),
+    })
+  }
+
   async edit({ params, inertia }: HttpContext) {
     const task = await Task.findOrFail(params.id)
 
     return inertia.render('tasks/edit', { task: TaskTransformer.transform(task) })
   }
 
-  /**
-   * Handle form submission for the edit action
-   */
   async update({ params, request, response, session }: HttpContext) {
     const task = await Task.findOrFail(params.id)
 
@@ -58,12 +49,9 @@ export default class TasksController {
 
     session.flash('success', 'Task updated successfully!')
 
-    response.redirect().toRoute('tasks.index')
+    response.redirect().toRoute('tasks.show', { id: params.id })
   }
 
-  /**
-   * Delete record
-   */
   async destroy({ params, response, session }: HttpContext) {
     const task = await Task.findOrFail(params.id)
 

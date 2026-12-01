@@ -3,6 +3,6 @@ import type Task from '#models/task'
 
 export default class TaskTransformer extends BaseTransformer<Task> {
   toObject() {
-    return this.pick(this.resource, ['id', 'content', 'completed'])
+    return this.pick(this.resource, ['id', 'content', 'completed', 'createdAt', 'updatedAt'])
   }
 }

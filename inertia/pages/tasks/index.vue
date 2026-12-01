@@ -36,7 +36,9 @@ defineProps<{
         </ItemMedia>
         <ItemContent>
           <ItemTitle :class="task.completed ? 'text-muted-foreground line-through' : ''">
-            {{ task.content }}
+            <Link route="tasks.show" :params="{ id: task.id }" class="hover:underline">
+              {{ task.content }}
+            </Link>
           </ItemTitle>
         </ItemContent>
         <ItemActions>
