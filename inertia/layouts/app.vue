@@ -43,6 +43,7 @@ const isTasksPage = computed(() => isCurrent('tasks.index'))
     </div>
 
     <div class="flex flex-1 justify-end space-x-2">
+      <ConfettiToggle v-if="user" />
       <Theme />
 
       <div v-if="user">

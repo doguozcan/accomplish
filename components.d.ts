@@ -20,6 +20,7 @@ declare module 'vue' {
     CardHeader: typeof import('./inertia/components/ui/card/CardHeader.vue')['default']
     CardTitle: typeof import('./inertia/components/ui/card/CardTitle.vue')['default']
     Checkbox: typeof import('./inertia/components/ui/checkbox/Checkbox.vue')['default']
+    ConfettiToggle: typeof import('./inertia/components/ConfettiToggle.vue')['default']
     Empty: typeof import('./inertia/components/ui/empty/Empty.vue')['default']
     EmptyContent: typeof import('./inertia/components/ui/empty/EmptyContent.vue')['default']
     EmptyDescription: typeof import('./inertia/components/ui/empty/EmptyDescription.vue')['default']
