@@ -52,6 +52,7 @@ declare module 'vue' {
     Logo: typeof import('./inertia/components/logo.vue')['default']
     Nav_link: typeof import('./inertia/components/nav_link.vue')['default']
     Page: typeof import('./inertia/components/page.vue')['default']
+    Progress: typeof import('./inertia/components/ui/progress/Progress.vue')['default']
     Section: typeof import('./inertia/components/section.vue')['default']
     Separator: typeof import('./inertia/components/ui/separator/Separator.vue')['default']
     Sonner: typeof import('./inertia/components/ui/sonner/Sonner.vue')['default']
