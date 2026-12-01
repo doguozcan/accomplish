@@ -45,7 +45,11 @@ export default class TasksController {
 
     const payload = await request.validateUsing(updateTaskValidator)
 
-    await task.merge({ content: payload.content }).save()
+    await task.merge(payload).save()
+
+    if (!payload.content) {
+      return response.redirect().back()
+    }
 
     session.flash('success', 'Task updated successfully!')
 

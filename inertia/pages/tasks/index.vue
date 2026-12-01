@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3'
-import { Link } from '@adonisjs/inertia/vue'
+import { Link, useRouter } from '@adonisjs/inertia/vue'
 import { ListTodo, Pencil, Trash2 } from '@lucide/vue'
 import { type Data } from '@generated/data'
 import AppLayout from '~/layouts/app.vue'
@@ -23,6 +23,16 @@ defineOptions({
 defineProps<{
   tasks: Data.Task[]
 }>()
+
+const router = useRouter()
+
+const toggleTask = (task: Data.Task) => {
+  router.patch(
+    { route: 'tasks.update', routeParams: { id: task.id } },
+    { completed: !task.completed },
+    { preserveScroll: true }
+  )
+}
 </script>
 
 <template>
@@ -32,7 +42,11 @@ defineProps<{
     <ItemGroup v-if="tasks.length" class="gap-2">
       <Item v-for="task in tasks" :key="task.id" variant="outline" size="sm">
         <ItemMedia>
-          <Checkbox :model-value="Boolean(task.completed)" />
+          <Checkbox
+            :model-value="Boolean(task.completed)"
+            class="cursor-pointer"
+            @update:model-value="toggleTask(task)"
+          />
         </ItemMedia>
         <ItemContent>
           <ItemTitle :class="task.completed ? 'text-muted-foreground line-through' : ''">

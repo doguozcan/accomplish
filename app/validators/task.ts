@@ -5,5 +5,6 @@ export const createTaskValidator = vine.create({
 })
 
 export const updateTaskValidator = vine.create({
-  content: vine.string().minLength(3).maxLength(255),
+  content: vine.string().minLength(3).maxLength(255).optional().requiredIfMissing('completed'),
+  completed: vine.boolean().optional(),
 })

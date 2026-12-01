@@ -31,7 +31,7 @@ defineOptions({
             </FieldDescription>
           </Field>
           <Field orientation="horizontal">
-            <Checkbox id="rememberMe" name="rememberMe" />
+            <Checkbox id="rememberMe" name="rememberMe" :default-value="true" />
             <FieldLabel for="rememberMe">Remember me</FieldLabel>
           </Field>
           <Field>
