@@ -53,22 +53,6 @@ const isTasksPage = computed(() => isCurrent('tasks.index'))
           </Button>
         </Link>
       </div>
-
-      <div v-else class="space-x-2">
-        <Link route="session.create">
-          <Button variant="outline">
-            <UserKey />
-            Sign In
-          </Button>
-        </Link>
-
-        <Link route="registration.create">
-          <Button>
-            <UserPlus />
-            Sign Up
-          </Button>
-        </Link>
-      </div>
     </div>
   </nav>
 
