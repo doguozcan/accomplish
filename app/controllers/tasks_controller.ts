@@ -1,11 +1,11 @@
-import Task from '#models/task'
 import TaskTransformer from '#transformers/task_transformer'
 import { createTaskValidator, updateTaskValidator } from '#validators/task'
 import type { HttpContext } from '@adonisjs/core/http'
 
 export default class TasksController {
-  async index({ inertia }: HttpContext) {
-    const tasks = await Task.query().orderBy('createdAt', 'desc')
+  async index({ inertia, auth }: HttpContext) {
+    const user = auth.getUserOrFail()
+    const tasks = await user.related('tasks').query().orderBy('createdAt', 'desc')
 
     return inertia.render('tasks/index', { tasks: TaskTransformer.transform(tasks) })
   }
@@ -19,29 +19,44 @@ export default class TasksController {
 
     const user = auth.getUserOrFail()
 
-    await Task.create({ content: payload.content, userId: user.id })
+    await user.related('tasks').create({ content: payload.content })
 
     session.flash('success', 'Task created successfully!')
 
     response.redirect().toRoute('tasks.index')
   }
 
-  async show({ params, inertia }: HttpContext) {
-    const task = await Task.findOrFail(params.id)
+  async show({ params, inertia, auth }: HttpContext) {
+    const task = await auth
+      .getUserOrFail()
+      .related('tasks')
+      .query()
+      .where('id', params.id)
+      .firstOrFail()
 
     return inertia.render('tasks/show', {
       task: TaskTransformer.transform(task),
     })
   }
 
-  async edit({ params, inertia }: HttpContext) {
-    const task = await Task.findOrFail(params.id)
+  async edit({ params, inertia, auth }: HttpContext) {
+    const task = await auth
+      .getUserOrFail()
+      .related('tasks')
+      .query()
+      .where('id', params.id)
+      .firstOrFail()
 
     return inertia.render('tasks/edit', { task: TaskTransformer.transform(task) })
   }
 
-  async update({ params, request, response, session }: HttpContext) {
-    const task = await Task.findOrFail(params.id)
+  async update({ params, request, response, session, auth }: HttpContext) {
+    const task = await auth
+      .getUserOrFail()
+      .related('tasks')
+      .query()
+      .where('id', params.id)
+      .firstOrFail()
 
     const payload = await request.validateUsing(updateTaskValidator)
 
@@ -56,8 +71,13 @@ export default class TasksController {
     response.redirect().toRoute('tasks.show', { id: params.id })
   }
 
-  async destroy({ params, response, session }: HttpContext) {
-    const task = await Task.findOrFail(params.id)
+  async destroy({ params, response, session, auth }: HttpContext) {
+    const task = await auth
+      .getUserOrFail()
+      .related('tasks')
+      .query()
+      .where('id', params.id)
+      .firstOrFail()
 
     await task.delete()
 

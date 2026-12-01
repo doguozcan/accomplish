@@ -13,7 +13,7 @@ import router from '@adonisjs/core/services/router'
 
 router.on('/').renderInertia('home', {}).as('home')
 
-router.resource('/tasks', controllers.Tasks)
+router.resource('/tasks', controllers.Tasks).use('*', middleware.auth())
 
 router
   .group(() => {
