@@ -16,7 +16,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit && vue-tsc --noEmit --project inertia/tsconfig.json",
-    "prepare": "husky"
+    "prepare": "husky",
+    "format:check": "prettier --check ."
   },
   "imports": {
     "#controllers/*": "./app/controllers/*.js",
