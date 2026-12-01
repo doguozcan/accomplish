@@ -16,6 +16,6 @@ export default class RegistrationController {
 
     session.flash('success', "You've signed up successfully!")
 
-    response.redirect().toRoute('dashboard')
+    response.redirect().toRoute('tasks.index')
   }
 }

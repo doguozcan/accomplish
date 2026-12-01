@@ -80,12 +80,6 @@ const routes = {
     tokens: [[0,"sign-in"]],
     types: placeholder as Registry['session.store']['types'],
   },
-  'dashboard': {
-    methods: ["GET","HEAD"],
-    pattern: '/dashboard',
-    tokens: [[0,"dashboard"]],
-    types: placeholder as Registry['dashboard']['types'],
-  },
   'session.destroy': {
     methods: ["POST"],
     pattern: '/sign-out',

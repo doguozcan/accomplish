@@ -16,7 +16,7 @@ export default class SessionController {
 
     session.flash('success', "You've signed in successfully!")
 
-    return response.redirect().toRoute('dashboard')
+    return response.redirect().toRoute('tasks.index')
   }
 
   async destroy({ auth, response, session }: HttpContext) {

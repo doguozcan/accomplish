@@ -1,29 +1,43 @@
 <script setup lang="ts">
 import { Link } from '@adonisjs/inertia/vue'
 import { usePage } from '@inertiajs/vue3'
-import { LogOut, Home, UserKey, UserPlus, LayoutDashboard } from '@lucide/vue'
+import { LogOut, Award, UserKey, UserPlus, ListTodo, Plus } from '@lucide/vue'
 import { computed } from 'vue'
+import { client } from '~/client'
 
 const page = usePage()
 const user = computed(() => page.props.user)
+
+const isCurrent = (routeName: string) => page.url && client.current(routeName)
+
+const isHomePage = computed(() => isCurrent('home'))
+const isCreateTaskPage = computed(() => isCurrent('tasks.create'))
+const isTasksPage = computed(() => isCurrent('tasks.index'))
 </script>
 
 <template>
   <nav class="sticky top-0 z-50 flex p-4 border-b bg-background">
     <div class="flex gap-2">
       <Link route="home">
-        <Button :variant="page.url === '/' ? 'default' : 'outline'">
-          <Home />
-          VISA
+        <Button :variant="isHomePage ? 'default' : 'outline'">
+          <Award />
+          Accomplish
         </Button>
       </Link>
 
       <Separator v-if="user" orientation="vertical" />
 
-      <Link v-if="user" route="dashboard">
-        <Button :variant="page.url.startsWith('/dashboard') ? 'default' : 'outline'">
-          <LayoutDashboard />
-          Dashboard
+      <Link v-if="user" route="tasks.index">
+        <Button :variant="isTasksPage ? 'default' : 'outline'">
+          <ListTodo />
+          Tasks
+        </Button>
+      </Link>
+
+      <Link v-if="user" route="tasks.create">
+        <Button :variant="isCreateTaskPage ? 'default' : 'outline'">
+          <Plus />
+          New Task
         </Button>
       </Link>
     </div>

@@ -27,8 +27,6 @@ router
 
 router
   .group(() => {
-    router.on('/dashboard').renderInertia('dashboard', {}).as('dashboard')
-
     router.post('/sign-out', [controllers.Session, 'destroy'])
   })
   .use(middleware.auth())

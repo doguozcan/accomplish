@@ -16,7 +16,6 @@ export type ScannedRoutes = {
     'registration.store': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
-    'dashboard': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -27,7 +26,6 @@ export type ScannedRoutes = {
     'tasks.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registration.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
-    'dashboard': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
@@ -37,7 +35,6 @@ export type ScannedRoutes = {
     'tasks.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'registration.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
-    'dashboard': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'tasks.store': { paramsTuple?: []; params?: {} }
