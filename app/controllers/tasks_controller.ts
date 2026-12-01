@@ -1,3 +1,5 @@
+import Task from '#models/task'
+import TaskPolicy from '#policies/task_policy'
 import TaskTransformer from '#transformers/task_transformer'
 import { createTaskValidator, updateTaskValidator } from '#validators/task'
 import type { HttpContext } from '@adonisjs/core/http'
@@ -5,6 +7,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 export default class TasksController {
   async index({ inertia, auth }: HttpContext) {
     const user = auth.getUserOrFail()
+
     const tasks = await user.related('tasks').query().orderBy('createdAt', 'desc')
 
     return inertia.render('tasks/index', { tasks: TaskTransformer.transform(tasks) })
@@ -26,37 +29,28 @@ export default class TasksController {
     response.redirect().toRoute('tasks.index')
   }
 
-  async show({ params, inertia, auth }: HttpContext) {
-    const task = await auth
-      .getUserOrFail()
-      .related('tasks')
-      .query()
-      .where('id', params.id)
-      .firstOrFail()
+  async show({ params, inertia, bouncer }: HttpContext) {
+    const task = await Task.findOrFail(params.id)
+
+    await bouncer.with(TaskPolicy).authorize('show', task)
 
     return inertia.render('tasks/show', {
       task: TaskTransformer.transform(task),
     })
   }
 
-  async edit({ params, inertia, auth }: HttpContext) {
-    const task = await auth
-      .getUserOrFail()
-      .related('tasks')
-      .query()
-      .where('id', params.id)
-      .firstOrFail()
+  async edit({ params, inertia, bouncer }: HttpContext) {
+    const task = await Task.findOrFail(params.id)
+
+    await bouncer.with(TaskPolicy).authorize('edit', task)
 
     return inertia.render('tasks/edit', { task: TaskTransformer.transform(task) })
   }
 
-  async update({ params, request, response, session, auth }: HttpContext) {
-    const task = await auth
-      .getUserOrFail()
-      .related('tasks')
-      .query()
-      .where('id', params.id)
-      .firstOrFail()
+  async update({ params, request, response, session, bouncer }: HttpContext) {
+    const task = await Task.findOrFail(params.id)
+
+    await bouncer.with(TaskPolicy).authorize('update', task)
 
     const payload = await request.validateUsing(updateTaskValidator)
 
@@ -71,13 +65,10 @@ export default class TasksController {
     response.redirect().toRoute('tasks.show', { id: params.id })
   }
 
-  async destroy({ params, response, session, auth }: HttpContext) {
-    const task = await auth
-      .getUserOrFail()
-      .related('tasks')
-      .query()
-      .where('id', params.id)
-      .firstOrFail()
+  async destroy({ params, response, session, bouncer }: HttpContext) {
+    const task = await Task.findOrFail(params.id)
+
+    await bouncer.with(TaskPolicy).authorize('destroy', task)
 
     await task.delete()
 
