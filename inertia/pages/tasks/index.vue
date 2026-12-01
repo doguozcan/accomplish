@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import confetti from 'canvas-confetti'
 import { Head } from '@inertiajs/vue3'
 import { Link, useRouter } from '@adonisjs/inertia/vue'
 import { ListTodo, Pencil, Trash2 } from '@lucide/vue'
@@ -49,11 +50,29 @@ const sections = computed(() => [
 
 const router = useRouter()
 
+const celebrate = () => {
+  confetti({
+    particleCount: 120,
+    spread: 80,
+    origin: { y: 0.6 },
+    disableForReducedMotion: true,
+  })
+}
+
 const toggleTask = (task: Data.Task) => {
+  const completing = !task.completed
+
   router.patch(
     { route: 'tasks.update', routeParams: { id: task.id } },
-    { completed: !task.completed },
-    { preserveScroll: true }
+    { completed: completing },
+    {
+      preserveScroll: true,
+      onSuccess: () => {
+        if (completing) {
+          return celebrate()
+        }
+      },
+    }
   )
 }
 </script>
