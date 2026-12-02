@@ -15,7 +15,6 @@ import {
 import { Button } from '~/components/ui/button'
 import { Separator } from '~/components/ui/separator'
 import { Card, CardDescription, CardHeader, CardTitle } from '~/components/ui/card'
-import GitHubIcon from '~/components/icons/GitHub.vue'
 
 const page = usePage()
 const user = computed(() => page.props.user)
