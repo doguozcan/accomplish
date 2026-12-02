@@ -3,12 +3,7 @@ import { Head } from '@inertiajs/vue3'
 import { Link } from '@adonisjs/inertia/vue'
 import { Pencil, Trash2 } from '@lucide/vue'
 import { type Data } from '@generated/data'
-import AppLayout from '~/layouts/app.vue'
 import { useDateFormat } from '@vueuse/core'
-
-defineOptions({
-  layout: AppLayout,
-})
 
 defineProps<{
   task: Data.Task

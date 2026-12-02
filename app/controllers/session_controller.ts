@@ -4,7 +4,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 
 export default class SessionController {
   async create({ inertia }: HttpContext) {
-    return inertia.render('auth/sign-in', {})
+    return inertia.render('auth/SignIn', {})
   }
 
   async store({ request, auth, response, session }: HttpContext) {
@@ -16,7 +16,7 @@ export default class SessionController {
 
     session.flash('success', "You've signed in successfully!")
 
-    return response.redirect().toRoute('tasks.index')
+    return response.redirect().toIntendedRoute('tasks.index')
   }
 
   async destroy({ auth, response, session }: HttpContext) {
@@ -24,6 +24,6 @@ export default class SessionController {
 
     session.flash('success', "You've signed out successfully!")
 
-    return response.redirect().toRoute('session.create')
+    return response.redirect().toRoute('home')
   }
 }

@@ -5,7 +5,6 @@ import { Head } from '@inertiajs/vue3'
 import { Link, useRouter } from '@adonisjs/inertia/vue'
 import { ListTodo, Pencil, Trash2 } from '@lucide/vue'
 import { type Data } from '@generated/data'
-import AppLayout from '~/layouts/app.vue'
 import { Checkbox } from '~/components/ui/checkbox'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '~/components/ui/empty'
 import { Button } from '~/components/ui/button'
@@ -19,10 +18,6 @@ import {
   ItemMedia,
   ItemTitle,
 } from '~/components/ui/item'
-
-defineOptions({
-  layout: AppLayout,
-})
 
 const props = defineProps<{
   tasks: Data.Task[]

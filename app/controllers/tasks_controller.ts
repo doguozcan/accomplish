@@ -10,11 +10,11 @@ export default class TasksController {
 
     const tasks = await user.related('tasks').query().orderBy('createdAt', 'desc')
 
-    return inertia.render('tasks/index', { tasks: TaskTransformer.transform(tasks) })
+    return inertia.render('tasks/Index', { tasks: TaskTransformer.transform(tasks) })
   }
 
   async create({ inertia }: HttpContext) {
-    return inertia.render('tasks/create', {})
+    return inertia.render('tasks/Create', {})
   }
 
   async store({ request, response, auth, session }: HttpContext) {
@@ -34,7 +34,7 @@ export default class TasksController {
 
     await bouncer.with(TaskPolicy).authorize('show', task)
 
-    return inertia.render('tasks/show', {
+    return inertia.render('tasks/Show', {
       task: TaskTransformer.transform(task),
     })
   }
@@ -44,7 +44,7 @@ export default class TasksController {
 
     await bouncer.with(TaskPolicy).authorize('edit', task)
 
-    return inertia.render('tasks/edit', { task: TaskTransformer.transform(task) })
+    return inertia.render('tasks/Edit', { task: TaskTransformer.transform(task) })
   }
 
   async update({ params, request, response, session, bouncer }: HttpContext) {

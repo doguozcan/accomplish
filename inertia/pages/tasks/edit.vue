@@ -3,11 +3,6 @@ import { ref } from 'vue'
 import { Head } from '@inertiajs/vue3'
 import { Form, Link } from '@adonisjs/inertia/vue'
 import { type Data } from '@generated/data'
-import AppLayout from '~/layouts/app.vue'
-
-defineOptions({
-  layout: AppLayout,
-})
 
 const props = defineProps<{
   task: Data.Task
@@ -27,21 +22,16 @@ const content = ref(props.task.content)
     <CardContent>
       <Form v-slot="{ processing, errors }" route="tasks.update" :params="{ id: task.id }">
         <FieldGroup>
-          <Field>
-            <FieldLabel for="content">Content</FieldLabel>
-            <Input
-              id="content"
-              v-model="content"
-              name="content"
-              type="text"
-              required
-              minlength="3"
-              maxlength="255"
-            />
-            <FieldDescription v-if="errors.content" class="text-destructive">
-              {{ errors.content }}
-            </FieldDescription>
-          </Field>
+          <FormField
+            v-model="content"
+            name="content"
+            label="Content"
+            type="text"
+            :error="errors.content"
+            required
+            minlength="3"
+            maxlength="255"
+          />
           <Field>
             <Button :disabled="processing">Save Changes</Button>
             <FieldDescription class="text-center">

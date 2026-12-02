@@ -11,22 +11,22 @@ import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 
-router.on('/').renderInertia('home', {}).as('home')
+router.on('/').renderInertia('Home', {}).as('home')
 
-router.resource('/tasks', controllers.Tasks).use('*', middleware.auth())
+router.resource('tasks', controllers.Tasks).use('*', middleware.auth())
 
 router
   .group(() => {
-    router.get('/sign-up', [controllers.Registration, 'create'])
-    router.post('/sign-up', [controllers.Registration, 'store'])
+    router.get('sign-up', [controllers.Registration, 'create'])
+    router.post('sign-up', [controllers.Registration, 'store'])
 
-    router.get('/sign-in', [controllers.Session, 'create'])
-    router.post('/sign-in', [controllers.Session, 'store'])
+    router.get('sign-in', [controllers.Session, 'create'])
+    router.post('sign-in', [controllers.Session, 'store'])
   })
   .use(middleware.guest())
 
 router
   .group(() => {
-    router.post('/sign-out', [controllers.Session, 'destroy'])
+    router.post('sign-out', [controllers.Session, 'destroy'])
   })
   .use(middleware.auth())

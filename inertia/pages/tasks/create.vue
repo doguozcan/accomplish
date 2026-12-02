@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3'
 import { Form, Link } from '@adonisjs/inertia/vue'
-import AppLayout from '~/layouts/app.vue'
-
-defineOptions({
-  layout: AppLayout,
-})
 </script>
 
 <template>
@@ -19,13 +14,15 @@ defineOptions({
     <CardContent>
       <Form v-slot="{ processing, errors }" route="tasks.store">
         <FieldGroup>
-          <Field>
-            <FieldLabel for="content">Content</FieldLabel>
-            <Input id="content" name="content" type="text" required minlength="3" maxlength="255" />
-            <FieldDescription v-if="errors.content" class="text-destructive">
-              {{ errors.content }}
-            </FieldDescription>
-          </Field>
+          <FormField
+            name="content"
+            label="Content"
+            type="text"
+            :error="errors.content"
+            required
+            minlength="3"
+            maxlength="255"
+          />
           <Field>
             <Button :disabled="processing">Create Task</Button>
             <FieldDescription class="text-center">

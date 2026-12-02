@@ -4,7 +4,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 
 export default class RegistrationController {
   async create({ inertia }: HttpContext) {
-    return inertia.render('auth/sign-up', {})
+    return inertia.render('auth/SignUp', {})
   }
 
   async store({ request, response, auth, session }: HttpContext) {
@@ -16,6 +16,6 @@ export default class RegistrationController {
 
     session.flash('success', "You've signed up successfully!")
 
-    response.redirect().toRoute('tasks.index')
+    return response.redirect().toIntendedRoute('tasks.index')
   }
 }

@@ -9,14 +9,14 @@ type ExtractProps<T> = Omit<
 
 declare module '@adonisjs/inertia/types' {
   export interface InertiaPages {
-    'auth/sign-in': ExtractProps<(typeof import('../../inertia/pages/auth/sign-in.vue'))['default']>
-    'auth/sign-up': ExtractProps<(typeof import('../../inertia/pages/auth/sign-up.vue'))['default']>
-    'errors/not_found': ExtractProps<(typeof import('../../inertia/pages/errors/not_found.vue'))['default']>
-    'errors/server_error': ExtractProps<(typeof import('../../inertia/pages/errors/server_error.vue'))['default']>
-    'home': ExtractProps<(typeof import('../../inertia/pages/home.vue'))['default']>
-    'tasks/create': ExtractProps<(typeof import('../../inertia/pages/tasks/create.vue'))['default']>
-    'tasks/edit': ExtractProps<(typeof import('../../inertia/pages/tasks/edit.vue'))['default']>
-    'tasks/index': ExtractProps<(typeof import('../../inertia/pages/tasks/index.vue'))['default']>
-    'tasks/show': ExtractProps<(typeof import('../../inertia/pages/tasks/show.vue'))['default']>
+    'auth/SignIn': ExtractProps<(typeof import('../../inertia/pages/auth/SignIn.vue'))['default']>
+    'auth/SignUp': ExtractProps<(typeof import('../../inertia/pages/auth/SignUp.vue'))['default']>
+    'errors/NotFound': ExtractProps<(typeof import('../../inertia/pages/errors/NotFound.vue'))['default']>
+    'errors/ServerError': ExtractProps<(typeof import('../../inertia/pages/errors/ServerError.vue'))['default']>
+    'Home': ExtractProps<(typeof import('../../inertia/pages/Home.vue'))['default']>
+    'tasks/Create': ExtractProps<(typeof import('../../inertia/pages/tasks/Create.vue'))['default']>
+    'tasks/Edit': ExtractProps<(typeof import('../../inertia/pages/tasks/Edit.vue'))['default']>
+    'tasks/Index': ExtractProps<(typeof import('../../inertia/pages/tasks/Index.vue'))['default']>
+    'tasks/Show': ExtractProps<(typeof import('../../inertia/pages/tasks/Show.vue'))['default']>
   }
 }
