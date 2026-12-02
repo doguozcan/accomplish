@@ -10,11 +10,9 @@ import {
   Plus,
   ShieldCheck,
   UserKey,
+  UserPlus,
   Focus,
 } from '@lucide/vue'
-import { Button } from '~/components/ui/button'
-import { Separator } from '~/components/ui/separator'
-import { Card, CardDescription, CardHeader, CardTitle } from '~/components/ui/card'
 
 const page = usePage()
 const user = computed(() => page.props.user)
@@ -22,9 +20,14 @@ const user = computed(() => page.props.user)
 const year = new Date().getFullYear()
 
 const steps = [
-  { title: 'Sign up', description: 'Create a free account.' },
-  { title: 'Add tasks', description: 'Write down what you need to do.' },
-  { title: 'Check them off', description: 'Mark tasks done as you finish them.' },
+  { step: 1, title: 'Sign up', description: 'Create a free account.', icon: UserPlus },
+  { step: 2, title: 'Add tasks', description: 'Write down what you need to do.', icon: Plus },
+  {
+    step: 3,
+    title: 'Check them off',
+    description: 'Mark tasks done as you finish them.',
+    icon: CircleCheck,
+  },
 ]
 
 const features = [
@@ -129,19 +132,28 @@ const features = [
         <p class="text-muted-foreground">Three steps. That's it.</p>
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-3">
-        <Card v-for="(step, index) in steps" :key="step.title">
-          <CardHeader>
-            <div
-              class="mb-2 flex size-10 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground"
-            >
-              {{ index + 1 }}
-            </div>
-            <CardTitle>{{ step.title }}</CardTitle>
-            <CardDescription>{{ step.description }}</CardDescription>
-          </CardHeader>
-        </Card>
-      </div>
+      <Stepper class="flex w-full items-start gap-2">
+        <StepperItem
+          v-for="item in steps"
+          :key="item.step"
+          :step="item.step"
+          class="relative flex w-full flex-col items-center justify-center"
+        >
+          <StepperTrigger>
+            <StepperIndicator class="bg-muted">
+              <component :is="item.icon" class="size-4" />
+            </StepperIndicator>
+          </StepperTrigger>
+          <StepperSeparator
+            v-if="item.step !== steps[steps.length - 1]?.step"
+            class="absolute left-[calc(55%+20px)] right-[calc(-45%+10px)] top-5 block h-0.5 shrink-0 rounded-full bg-muted group-data-[state=completed]:bg-primary"
+          />
+          <div class="flex flex-col items-center text-center">
+            <StepperTitle>{{ item.title }}</StepperTitle>
+            <StepperDescription>{{ item.description }}</StepperDescription>
+          </div>
+        </StepperItem>
+      </Stepper>
     </section>
 
     <Separator />

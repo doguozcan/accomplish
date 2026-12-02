@@ -57,6 +57,13 @@ declare module 'vue' {
     Progress: typeof import('./inertia/components/ui/progress/Progress.vue')['default']
     Separator: typeof import('./inertia/components/ui/separator/Separator.vue')['default']
     Sonner: typeof import('./inertia/components/ui/sonner/Sonner.vue')['default']
+    Stepper: typeof import('./inertia/components/ui/stepper/Stepper.vue')['default']
+    StepperDescription: typeof import('./inertia/components/ui/stepper/StepperDescription.vue')['default']
+    StepperIndicator: typeof import('./inertia/components/ui/stepper/StepperIndicator.vue')['default']
+    StepperItem: typeof import('./inertia/components/ui/stepper/StepperItem.vue')['default']
+    StepperSeparator: typeof import('./inertia/components/ui/stepper/StepperSeparator.vue')['default']
+    StepperTitle: typeof import('./inertia/components/ui/stepper/StepperTitle.vue')['default']
+    StepperTrigger: typeof import('./inertia/components/ui/stepper/StepperTrigger.vue')['default']
     ThemeToggle: typeof import('./inertia/components/ThemeToggle.vue')['default']
     Toaster: typeof import('./inertia/components/Toaster.vue')['default']
   }
