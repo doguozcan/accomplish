@@ -156,7 +156,7 @@ const features = [
 
       <Button as-child variant="ghost" size="sm">
         <a href="https://github.com/doguozcan/accomplish" target="_blank" rel="noopener noreferrer">
-          <GitHubIcon />
+          <GitHub />
           View the source code
         </a>
       </Button>
