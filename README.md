@@ -12,6 +12,24 @@ A simple task manager. Add your tasks, check them off when they are done and see
 - Confetti when you finish a task, which you can turn off.
 - Light and dark mode that you can switch at any time.
 
+# Screenshots
+
+## Home
+
+![Home page](docs/screenshots/home.png)
+
+## Create Task
+
+![Create task page](docs/screenshots/create-task.png)
+
+## Tasks
+
+![Tasks page](docs/screenshots/tasks.png)
+
+## Complete Task
+
+![Completing a task with confetti](docs/screenshots/complete-task.png)
+
 # Installation
 
 ## Clone the repository
