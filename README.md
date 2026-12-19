@@ -1,6 +1,6 @@
 # Accomplish
 
-A straightforward task management application built with the VISA stack.
+A straightforward task management application built with the [VISA stack](https://github.com/doguozcan/visa).
 
 # Tech Stack
 
